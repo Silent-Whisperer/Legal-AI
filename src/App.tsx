@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { flushSync } from 'react-dom';
 import { LegalDocument, ComparisonResult, HighlightTarget } from './types.ts';
 import { fetchDocuments, fetchDocument, deleteDocument } from './services/api.ts';
 import { Header } from './components/Header.tsx';
@@ -190,10 +191,15 @@ export const App: React.FC = () => {
   };
 
   const handlePrintDossier = () => {
-    setActiveTab('lawyer');
-    setTimeout(() => {
-      window.print();
-    }, 300);
+    if (!currentDoc || isNonLegal || !currentDoc.analysis?.lawyerDossier) {
+      return;
+    }
+    if (activeTab !== 'lawyer') {
+      flushSync(() => {
+        setActiveTab('lawyer');
+      });
+    }
+    window.print();
   };
 
   const isNonLegal = currentDoc?.isLegalDocument === false || currentDoc?.stoppedAfterClassification === true;
@@ -251,7 +257,7 @@ export const App: React.FC = () => {
       />
 
       {/* 2. Sub-Header Navigation & Context Bar */}
-      <div className="bg-surface-card border-b border-surface-border sticky top-16 z-30 shadow-card">
+      <div className="bg-surface-card border-b border-surface-border sticky top-16 z-30 shadow-card no-print">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           {/* Top row: Document title & meta chips (only when document loaded & not on home) */}

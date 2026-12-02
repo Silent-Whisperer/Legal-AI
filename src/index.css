@@ -51,16 +51,27 @@
 
 /* Print styling for Attorney Consultation Dossier */
 @media print {
-  header, nav, button, .chat-floating-btn, .no-print {
+  header, nav, footer, button, .chat-floating-btn, .no-print {
     display: none !important;
   }
   body, main {
     background: white !important;
+    color: #0B1C30 !important;
     padding: 0 !important;
     margin: 0 !important;
+  }
+  .animate-fadeIn {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
   }
   .printable-dossier {
     box-shadow: none !important;
     border: none !important;
+  }
+  .printable-dossier section,
+  .printable-dossier .dossier-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 }

@@ -13,7 +13,7 @@ export const Footer: React.FC<FooterProps> = ({
   onNavigateTab,
 }) => {
   return (
-    <footer className="bg-surface-card border-t border-surface-border mt-16 text-xs text-surface-muted">
+    <footer className="bg-surface-card border-t border-surface-border mt-16 text-xs text-surface-muted no-print">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
         
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">

@@ -98,7 +98,7 @@ export const GroundedChatDrawer: React.FC<GroundedChatDrawerProps> = ({
           onClose();
         }
       }}
-      className={`fixed bottom-4 right-4 z-50 bg-surface-card rounded-lg border border-surface-border shadow-elevation flex flex-col transition-all duration-200 ${
+      className={`no-print fixed bottom-4 right-4 z-50 bg-surface-card rounded-lg border border-surface-border shadow-elevation flex flex-col transition-all duration-200 ${
         isExpanded ? 'w-[680px] h-[720px]' : 'w-[420px] h-[560px]'
       }`}
     >

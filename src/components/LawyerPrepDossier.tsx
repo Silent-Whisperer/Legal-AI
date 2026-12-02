@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
 import { LegalDocument, EvidenceItem } from '../types.ts';
+import { downloadMarkdownFile, formatDossierAsMarkdown } from '../utils/exportBrief.ts';
 import { 
   Gavel, 
   Copy, 
   Check, 
-  Printer, 
+  Printer,
+  Download,
   HelpCircle, 
   AlertCircle, 
   CheckSquare, 
@@ -76,13 +78,29 @@ export const LawyerPrepDossier: React.FC<LawyerPrepDossierProps> = ({
           </p>
         </div>
 
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
           <button
+            type="button"
+            onClick={() => {
+              const md = formatDossierAsMarkdown(document, evidenceList);
+              const safeTitle = (document.title || 'Consultation_Brief').replace(/[^a-zA-Z0-9_-]+/g, '_');
+              downloadMarkdownFile(`${safeTitle}_Consultation_Brief.md`, md);
+            }}
+            aria-label="Download Consultation Brief as Markdown"
+            className="flex items-center gap-2 px-3.5 py-2 bg-surface hover:bg-surface-hover text-on-surface border border-surface-border rounded font-semibold text-xs transition-all shadow-card"
+          >
+            <Download className="w-4 h-4 text-primary" />
+            <span>Download (.md)</span>
+          </button>
+
+          <button
+            type="button"
             onClick={onPrint}
+            aria-label="Print or Save Consultation Packet as PDF"
             className="flex items-center gap-2 px-4 py-2 bg-primary text-white hover:bg-primary-container rounded font-semibold text-xs transition-all shadow-card"
           >
             <Printer className="w-4 h-4" />
-            <span>Export Consultation Packet</span>
+            <span>Print / Save PDF</span>
           </button>
         </div>
       </div>

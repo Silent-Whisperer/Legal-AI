@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { LegalDocument, PdfSummaryResult } from '../types.ts';
 import { generatePdfSummary } from '../services/api.ts';
+import { downloadMarkdownFile } from '../utils/exportBrief.ts';
 
 interface PdfSummaryModalProps {
   isOpen: boolean;
@@ -131,13 +132,7 @@ ${summaryData.practicalNextSteps.map(s => `- [ ] ${s}`).join('\n')}
 *Report synthesized by ClarityLegal AI using ${summaryData.modelUsed}*
 `;
 
-    const blob = new Blob([mdContent], { type: 'text/markdown;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const link = window.document.createElement('a');
-    link.href = url;
-    link.download = `${document.title.replace(/\s+/g, '_')}_Summary.md`;
-    link.click();
-    URL.revokeObjectURL(url);
+    downloadMarkdownFile(`${document.title.replace(/\s+/g, '_')}_Summary.md`, mdContent);
   };
 
   const modalRef = React.useRef<HTMLDivElement>(null);

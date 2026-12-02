@@ -115,15 +115,29 @@ export const Header: React.FC<HeaderProps> = ({
             )}
 
             {/* Print / Export Consultation Packet */}
-            <button
-              onClick={onPrintDossier}
-              disabled={!currentDoc}
-              title={currentDoc ? "Print / Export Consultation Brief" : "Upload a contract first to export brief"}
-              className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-surface-muted hover:text-on-surface bg-surface border border-surface-border rounded-lg hover:bg-surface-hover disabled:opacity-40 disabled:pointer-events-none transition-colors shadow-card"
-            >
-              <Printer className="w-3.5 h-3.5 text-primary" />
-              <span className="hidden sm:inline">{getVernacularText('exportBrief', currentLanguage)}</span>
-            </button>
+            {(() => {
+              const isNonLegalDoc = currentDoc?.isLegalDocument === false || currentDoc?.stoppedAfterClassification === true;
+              const canExportBrief = Boolean(currentDoc && !isNonLegalDoc && currentDoc.analysis?.lawyerDossier);
+              const exportTooltip = !currentDoc
+                ? 'Upload a contract first to export brief'
+                : isNonLegalDoc
+                  ? 'Consultation brief is only available for legal contracts'
+                  : 'Print / Export Consultation Brief';
+
+              return (
+                <button
+                  type="button"
+                  onClick={onPrintDossier}
+                  disabled={!canExportBrief}
+                  title={exportTooltip}
+                  aria-label={exportTooltip}
+                  className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-surface-muted hover:text-on-surface bg-surface border border-surface-border rounded-lg hover:bg-surface-hover disabled:opacity-40 disabled:pointer-events-none transition-colors shadow-card"
+                >
+                  <Printer className="w-3.5 h-3.5 text-primary" />
+                  <span className="hidden sm:inline">{getVernacularText('exportBrief', currentLanguage)}</span>
+                </button>
+              );
+            })()}
 
             {/* Upload Document Button */}
             <button
